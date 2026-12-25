@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { useWishlist } from '../context/WishlistContext';
-import { cn } from '../utils/format';
+import { cn, plural } from '../utils/format';
 import Brandmark from './Brandmark';
 
 const LINKS = [
@@ -90,9 +90,9 @@ export default function Navbar() {
         <SearchForm className="hidden max-w-xl flex-1 lg:block" />
         <div className="flex items-center lg:ml-auto">
           <button type="button" className={cn(ICON, 'lg:hidden')} aria-label="Search" aria-expanded={panel === 'search'} onClick={() => toggle('search')}><Search className="size-5.5" /></button>
-          <Link to="/account/wishlist" className={cn(ICON, 'hidden sm:grid')} aria-label={`Wishlist, ${items.length} items`} title="Wishlist"><Heart className="size-5.5" /><Count n={items.length} /></Link>
+          <Link to="/account/wishlist" className={cn(ICON, 'hidden sm:grid')} aria-label={`Wishlist, ${plural(items.length, 'item')}`} title="Wishlist"><Heart className="size-5.5" /><Count n={items.length} /></Link>
           <AccountMenu />
-          <Link to="/cart" className={ICON} aria-label={`Shopping cart, ${cart.itemCount} items`} title="Cart"><ShoppingCart className="size-5.5" /><Count n={cart.itemCount} /></Link>
+          <Link to="/cart" className={ICON} aria-label={`Shopping cart, ${plural(cart.itemCount, 'item')}`} title="Cart"><ShoppingCart className="size-5.5" /><Count n={cart.itemCount} /></Link>
         </div>
       </div>
       <nav aria-label="Main" className="on-dark hidden bg-navy lg:block">

@@ -67,7 +67,7 @@ export default function About() {
           </div>
         </section>
 
-        {brands.length > 0 && (
+        {brands.length > 1 && (
           <section className="container-page mt-20">
             <h2 className="text-2xl font-bold sm:text-3xl">Brands in our shop</h2>
             <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">

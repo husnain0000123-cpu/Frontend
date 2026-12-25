@@ -30,6 +30,6 @@ export default defineConfig(({ mode }) => {
   const target = env.API_PROXY_TARGET || 'http://localhost:5000';
   return {
     plugins: [react(), tailwindcss(), netlifyRedirects(env.BACKEND_URL?.trim().replace(/\/+$/, ''))],
-    server: { port: 5173, strictPort: true, proxy: { '/api': target, '/uploads': target } },
+    server: { port: 5173, strictPort: true, proxy: Object.fromEntries(['/api', '/uploads'].map((path) => [path, { target, changeOrigin: true }])) },
   };
 });

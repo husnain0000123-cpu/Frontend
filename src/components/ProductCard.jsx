@@ -39,7 +39,7 @@ export default function ProductCard({ product }) {
   const percent = discountPercent(product);
   const saved = has(product._id);
   return (
-    <article className="card group relative flex h-full flex-col overflow-hidden transition-shadow duration-200 hover:shadow-lift">
+    <article className="card group @container relative flex h-full flex-col overflow-hidden transition-shadow duration-200 hover:shadow-lift">
       <Link to={url} className="relative block aspect-square overflow-hidden bg-[#f7f8fa]" tabIndex={-1} aria-hidden="true">
         <Picture src={product.images[0]?.url} alt="" className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
       </Link>
@@ -61,8 +61,8 @@ export default function ProductCard({ product }) {
         </div>
         <div className="mt-auto pt-3"><Price product={product} /></div>
         <div className="mt-3 flex gap-2">
-          <Button size="sm" className="flex-1 px-2" loading={busy} disabled={product.stock === 0} onClick={() => addToCart(product)}>{!busy && <ShoppingCart className="size-4" />}<span className="max-sm:hidden">Add to Cart</span><span className="sm:hidden">Add</span></Button>
-          <Button size="sm" variant="secondary" to={url} className="px-2.5 max-sm:px-2" aria-label={`View details of ${product.name}`}><span className="max-sm:hidden">View Details</span><span className="sm:hidden">View</span></Button>
+          <Button size="sm" className="flex-1 px-2" loading={busy} disabled={product.stock === 0} onClick={() => addToCart(product)}>{!busy && <ShoppingCart className="size-4 @max-[10rem]:hidden" />}<span className="@max-[17.5rem]:hidden">Add to Cart</span><span className="@min-[17.5rem]:hidden">Add</span></Button>
+          <Button size="sm" variant="secondary" to={url} className="px-2.5 max-sm:px-2" aria-label={`View details of ${product.name}`}><span className="@max-[17.5rem]:hidden">View Details</span><span className="@min-[17.5rem]:hidden">View</span></Button>
         </div>
       </div>
     </article>
