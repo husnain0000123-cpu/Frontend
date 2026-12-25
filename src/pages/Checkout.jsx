@@ -44,7 +44,7 @@ export default function Checkout() {
 
   if (loading || placed) return <Loading label={placed ? 'Placing your order' : 'Loading checkout'} className="py-32" />;
   if (error && !cart.items.length) return <ErrorState error={error} onRetry={refresh} className="py-28" />;
-  if (!cart.items.length) return <EmptyState icon={ShoppingCart} title="Your cart is empty" text="Add a product before checking out." className="py-28"><Button to="/shop">Browse products</Button></EmptyState>;
+  if (!cart.items.length) return <EmptyState page icon={ShoppingCart} title="Your cart is empty" text="Add a product before checking out." className="py-28"><Button to="/shop">Browse products</Button></EmptyState>;
   const e = errors.shippingAddress ?? {};
   const field = (name, rules) => ({ ...register(`shippingAddress.${name}`, rules), error: e[name], required: true });
   return (

@@ -19,7 +19,7 @@ export default function Cart() {
   };
   if (loading) return <Loading label="Loading your cart" className="py-32" />;
   if (error && !cart.items.length) return <ErrorState error={error} onRetry={refresh} className="py-28" />;
-  if (!cart.items.length) return <EmptyState icon={ShoppingCart} title="Your cart is empty" text="Products you add will appear here." className="py-28"><Button to="/shop">Start shopping</Button></EmptyState>;
+  if (!cart.items.length) return <EmptyState page icon={ShoppingCart} title="Your cart is empty" text="Products you add will appear here." className="py-28"><Button to="/shop">Start shopping</Button></EmptyState>;
   const missing = cart.freeShippingThreshold - (cart.subtotal - cart.discount);
   const issueText = (i) => ({ unavailable: 'No longer available. Remove it to continue.', out_of_stock: 'Out of stock. Remove it to continue.', insufficient_stock: `Only ${i.product.stock} left. Reduce the quantity to continue.` }[i.issue]);
   return (

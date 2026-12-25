@@ -41,4 +41,34 @@
 /* Movement only: fading the parent would switch the glass blur off until the animation ends. */
 @keyframes rise { from { transform: translateY(16px); } }
 @utility animate-rise { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* Things that open or arrive. */
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes toast { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+@keyframes pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.2); } }
+@keyframes enter { from { opacity: 0; transform: translateY(24px); } }
+@utility animate-drop { animation: drop 0.2s ease-out; }
+@utility animate-fade { animation: fade 0.25s ease-out; }
+@utility animate-toast { animation: toast 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@utility animate-pop { animation: pop 0.35s ease-out; }
+@utility animate-enter { animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* A card that answers the pointer. */
+@utility lift { @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift; }
+
+/* Set by components/Reveal.jsx while the visitor scrolls. */
+[data-reveal='wait'] { opacity: 0; }
+[data-reveal='in'] { animation: enter 0.6s var(--reveal-delay, 0ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+/* Homepage banner, see components/Hero.jsx. The 3s below is how long each slide stays. */
+@keyframes hero-progress { from { transform: scaleX(0); } }
+@keyframes hero-sweep { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+@keyframes hero-zoom { from { transform: scale(1.12) translateX(1.5%); } }
+.hero-progress { transform-origin: left; animation: hero-progress 3s linear; }
+.hero-sweep { mask-image: linear-gradient(110deg, #000 43%, transparent 57%); mask-size: 300% 100%; mask-repeat: no-repeat; animation: hero-sweep 1s cubic-bezier(0.45, 0, 0.2, 1); }
+.hero-zoom { animation: hero-zoom 4.5s cubic-bezier(0.2, 0.6, 0.3, 1); }
+.hero-text > * { animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.hero-text > :nth-child(2) { animation-delay: 0.08s; }
+.hero-text > :nth-child(3) { animation-delay: 0.16s; }
+.hero-text > :nth-child(4) { animation-delay: 0.24s; }
+
 @utility field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink transition-colors placeholder:text-slate-400 focus:border-royal focus:outline-2 focus:outline-offset-0 focus:outline-royal/25 disabled:bg-slate-100 disabled:text-muted; }

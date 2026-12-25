@@ -16,7 +16,7 @@ export default function AuthLayout({ title, text, centered, children, footer }) 
       <div className={cn('mx-auto flex w-full max-w-[88rem] flex-1 flex-col justify-center px-4 py-8 sm:px-8 lg:px-16', centered && 'items-center')}>
         <div className="w-full max-w-md animate-rise max-lg:mx-auto">
           <div className="glass rounded-3xl p-6 sm:p-9">
-            <Link to="/" aria-label="Back to the store" className="inline-block rounded-lg"><Brandmark light className="h-14" /></Link>
+            <Link to="/" aria-label="Back to the store" className="inline-block rounded-lg"><Brandmark light className="h-18" /></Link>
             <h1 className="mt-7 text-3xl font-bold">{title}</h1>
             {text && <p className="mt-2 text-sm leading-relaxed text-slate-200">{text}</p>}
             <div className="mt-6">{children}</div>

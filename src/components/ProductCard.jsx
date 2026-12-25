@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { useWishlist } from '../context/WishlistContext';
 import { cn, CONDITION_LABELS, discountPercent, money } from '../utils/format';
+import Reveal from './Reveal';
 import { Badge, Button, Picture, Skeleton, Stars } from './ui';
 
 export function Price({ product, large }) {
@@ -39,7 +40,7 @@ export default function ProductCard({ product }) {
   const percent = discountPercent(product);
   const saved = has(product._id);
   return (
-    <article className="card group @container relative flex h-full flex-col overflow-hidden transition-shadow duration-200 hover:shadow-lift">
+    <article className="card group @container relative flex h-full flex-col overflow-hidden lift">
       <Link to={url} className="relative block aspect-square overflow-hidden bg-[#f7f8fa]" tabIndex={-1} aria-hidden="true">
         <Picture src={product.images[0]?.url} alt="" className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
       </Link>
@@ -49,7 +50,7 @@ export default function ProductCard({ product }) {
       </div>
       <button type="button" onClick={() => toggle(product._id)} aria-pressed={saved} aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
         className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white shadow-card transition-colors hover:text-danger">
-        <Heart className={cn('size-4.5', saved && 'fill-danger text-danger')} />
+        <Heart className={cn('size-4.5 transition-transform duration-200', saved && 'scale-110 fill-danger text-danger')} />
       </button>
       <div className="flex flex-1 flex-col p-4">
         <p className="text-xs font-medium text-muted">{product.brand?.name}</p>
@@ -70,7 +71,7 @@ export default function ProductCard({ product }) {
 }
 
 export function ProductGrid({ products, className = 'lg:grid-cols-4' }) {
-  return <div className={cn('grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3', className)}>{products.map((p) => <ProductCard key={p._id} product={p} />)}</div>;
+  return <div className={cn('grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3', className)}>{products.map((p, i) => <Reveal key={p._id} delay={(i % 4) * 70}><ProductCard product={p} /></Reveal>)}</div>;
 }
 export function ProductGridSkeleton({ count = 4, className = 'lg:grid-cols-4' }) {
   return <div role="status" aria-label="Loading products" className={cn('grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3', className)}>{Array.from({ length: count }, (_, i) => <div key={i} className="card overflow-hidden"><Skeleton className="aspect-square rounded-none" /><div className="space-y-3 p-4"><Skeleton className="h-4 w-4/5" /><Skeleton className="h-3 w-1/2" /><Skeleton className="h-6 w-2/5" /><Skeleton className="h-9" /></div></div>)}</div>;

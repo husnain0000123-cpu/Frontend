@@ -16,5 +16,5 @@ export function Policy() {
 
 export function NotFound() {
   usePageTitle('Page not found');
-  return <EmptyState icon={FileQuestion} title="Page not found" text="The address may be wrong, or the page may have moved." className="py-32"><Button to="/">Go to the homepage</Button></EmptyState>;
+  return <EmptyState page icon={FileQuestion} title="Page not found" text="The address may be wrong, or the page may have moved." className="py-32"><Button to="/">Go to the homepage</Button></EmptyState>;
 }

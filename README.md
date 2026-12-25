@@ -1,4 +1,4 @@
-# CopyTech website
+# Khan Copier Solutions website
 
 The store and admin dashboard: React 19, Vite and Tailwind CSS. The API is in a separate repository.
 

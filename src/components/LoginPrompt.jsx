@@ -41,7 +41,7 @@ export default function LoginPrompt() {
       className="on-dark glass m-auto max-h-[94dvh] w-[calc(100%-2rem)] max-w-md animate-rise overflow-y-auto rounded-3xl p-0 backdrop:bg-navy/45 backdrop:backdrop-blur-xs">
       <div className="relative p-6 sm:p-8">
         <button type="button" aria-label="Close" onClick={decline} className="absolute right-4 top-4 grid size-10 place-items-center rounded-full text-slate-200 transition-colors hover:bg-white/10 hover:text-white"><X className="size-5" /></button>
-        <Brandmark light className="h-12" />
+        <Brandmark light className="h-16" />
         <h2 id="login-prompt-title" className="mt-5 text-2xl font-bold">{isLogin ? 'Sign in to your account' : 'Create your account'}</h2>
         <p className="mb-5 mt-1.5 text-sm text-slate-200">{isLogin ? 'Track orders, save products and check out faster.' : 'Items already in your cart will be kept.'}</p>
         <AuthForm key={mode} mode={mode} onDone={(u) => toast.success(`Welcome, ${u.name}.`)} />

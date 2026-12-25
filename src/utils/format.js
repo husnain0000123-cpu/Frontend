@@ -21,7 +21,7 @@ export const cn = (...parts) => parts.filter(Boolean).join(' ');
 export const safeNext = (next, fallback) => (next && /^\/(?![/\\])/.test(next) ? next : fallback);
 
 export const CONDITION_LABELS = { new: 'New', used: 'Used', refurbished: 'Refurbished' };
-export const GROUP_LABELS = { photocopiers: 'Photocopier Machines', printers: 'Printers', scanners: 'Scanners', supplies: 'Toners & Cartridges', accessories: 'Accessories' };
+export const GROUP_LABELS = { photocopiers: 'Photocopier Machines', printers: 'Printers', computers: 'Laptops & Computers', scanners: 'Scanners', supplies: 'Toners & Cartridges', accessories: 'Spare Parts & Accessories' };
 export const ORDER_LABELS = { pending: 'Pending', confirmed: 'Confirmed', processing: 'Processing', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled' };
 export const PAYMENT_LABELS = { pending: 'Unpaid', paid: 'Paid', failed: 'Failed', refunded: 'Refunded' };
 export const METHOD_LABELS = { cod: 'Cash on delivery', bank_transfer: 'Bank transfer' };

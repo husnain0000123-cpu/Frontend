@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import api, { assetUrl } from '../services/api';
 import { setCurrency } from '../utils/format';
 
-const DEFAULTS = { storeName: 'CopyTech', tagline: '', socialLinks: {}, policies: {}, currency: 'PKR', shippingFlatRate: 0, freeShippingThreshold: 0 };
+const DEFAULTS = { storeName: 'Khan Copier Solutions', tagline: '', socialLinks: {}, policies: {}, currency: 'PKR', shippingFlatRate: 0, freeShippingThreshold: 0 };
 const SettingsContext = createContext({ ...DEFAULTS, reload: () => {} });
 export const useSettings = () => useContext(SettingsContext);
 

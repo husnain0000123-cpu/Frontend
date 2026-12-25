@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSettings } from '../context/SettingsContext';
 import { GROUP_LABELS, POLICY_LABELS } from '../utils/format';
@@ -7,12 +7,12 @@ import SocialLinks from './SocialLinks';
 
 export default function Footer() {
   const s = useSettings();
-  const contact = [[Phone, s.phone, s.phone && `tel:${s.phone.replace(/[^+\d]/g, '')}`], [Mail, s.contactEmail, `mailto:${s.contactEmail}`], [MapPin, s.address], [Clock, s.businessHours]].filter(([, value]) => value);
+  const contact = [[UserRound, s.ownerName], [Phone, s.phone, s.phone && `tel:${s.phone.replace(/[^+\d]/g, '')}`], [Mail, s.contactEmail, `mailto:${s.contactEmail}`], [MapPin, s.address], [Clock, s.businessHours]].filter(([, value]) => value);
   return (
     <footer className="on-dark mt-20 bg-navy text-slate-300">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
         <div>
-          <Brandmark light />
+          <Brandmark light className="h-20" />
           {s.footerText && <p className="mt-4 max-w-xs text-sm leading-relaxed">{s.footerText}</p>}
           <SocialLinks className="mt-5" />
         </div>

@@ -10,7 +10,7 @@ import { applyServerErrors, phonePattern, required } from '../utils/forms';
 import { ImagePicker, PageHeader, Panel } from './components/shared';
 
 const SOCIAL = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube', x: 'X' };
-const TEXT = ['storeName', 'tagline', 'contactEmail', 'phone', 'whatsapp', 'address', 'businessHours', 'footerText', 'aboutText', 'currency', 'bankDetails'];
+const TEXT = ['storeName', 'ownerName', 'tagline', 'contactEmail', 'phone', 'whatsapp', 'address', 'businessHours', 'footerText', 'aboutText', 'currency', 'bankDetails'];
 
 function Form({ settings }) {
   const toast = useToast();
@@ -39,7 +39,7 @@ function Form({ settings }) {
       <PageHeader title="Settings">{button}</PageHeader>
       <div className="mb-6 empty:hidden"><FormError>{failure}</FormError></div>
       <div className="grid items-start gap-6 xl:grid-cols-2">
-        <Panel title="Store identity"><div className="grid gap-4">{field('storeName', 'Website name', { required: true }, required('Website name'))}{field('tagline', 'Tagline')}<div className="grid grid-cols-2 gap-4"><Field label="Logo"><ImagePicker value={logo} onChange={setLogo} /></Field><Field label="Favicon"><ImagePicker value={favicon} onChange={setFavicon} /></Field></div></div></Panel>
+        <Panel title="Store identity"><div className="grid gap-4">{field('storeName', 'Website name', { required: true }, required('Website name'))}{field('ownerName', 'Contact person', { hint: 'Shown on the contact and about pages and in the footer. Leave empty to hide it.' })}{field('tagline', 'Tagline')}<div className="grid grid-cols-2 gap-4"><Field label="Logo"><ImagePicker value={logo} onChange={setLogo} /></Field><Field label="Favicon"><ImagePicker value={favicon} onChange={setFavicon} /></Field></div></div></Panel>
         <Panel title="Contact"><div className="grid gap-4 sm:grid-cols-2">{field('contactEmail', 'Contact email', { type: 'email' })}{field('phone', 'Phone number', { type: 'tel' }, { pattern: phonePattern })}{field('whatsapp', 'WhatsApp number', { type: 'tel', placeholder: '+923001234567', hint: 'Shows a chat button. Leave empty to hide it.' })}{field('businessHours', 'Business hours')}{field('address', 'Business address', { as: 'textarea', rows: 2, className: 'sm:col-span-2' })}</div></Panel>
         <Panel title="Orders and delivery"><div className="grid gap-4 sm:grid-cols-2">{field('currency', 'Currency code', { maxLength: 3, hint: 'Changes the label only. Prices are not converted.', className: 'sm:col-span-2' }, required('Currency'))}{field('shippingFlatRate', 'Delivery charge', { type: 'number', min: 0, step: '0.01' }, { min: { value: 0, message: 'Use zero or more.' } })}{field('freeShippingThreshold', 'Free delivery from', { type: 'number', min: 0, step: '0.01', hint: '0 turns free delivery off.' }, { min: { value: 0, message: 'Use zero or more.' } })}{field('bankDetails', 'Bank transfer details', { as: 'textarea', rows: 4, className: 'sm:col-span-2', hint: 'Shown only to customers who choose bank transfer.' })}</div></Panel>
         <Panel title="Social media"><div className="grid gap-4">{Object.entries(SOCIAL).map(([key, label]) => <Field key={key} label={label} type="url" placeholder="https://" error={errors.socialLinks?.[key]} {...register(`socialLinks.${key}`)} />)}</div></Panel>

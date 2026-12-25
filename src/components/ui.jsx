@@ -16,7 +16,7 @@ const SIZES = { sm: 'h-9 px-3 text-sm', md: 'h-11 px-5 text-sm', lg: 'h-12 px-7 
 
 /** One button for the whole site. Renders a router link with `to`. */
 export function Button({ variant = 'primary', size = 'md', loading, to, className, children, disabled, type = 'button', ...props }) {
-  const classes = cn('inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55', VARIANTS[variant], SIZES[size], className);
+  const classes = cn('inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-55', VARIANTS[variant], SIZES[size], className);
   if (to) return /^https:/.test(to) ? <a href={to} className={classes} {...props}>{children}</a> : <Link to={to} className={classes} {...props}>{children}</Link>;
   return (
     <button type={type} className={classes} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
@@ -84,11 +84,13 @@ export function Stars({ value, size = 'size-4' }) {
 export const Skeleton = ({ className }) => <div className={cn('animate-pulse rounded-lg bg-slate-200/80', className)} />;
 export const Loading = ({ label = 'Loading', className }) => <div role="status" className={cn('flex items-center justify-center gap-3 py-20 text-sm text-muted', className)}><LoaderCircle className="size-5 animate-spin text-royal" />{label}</div>;
 
-export function EmptyState({ icon: Icon, title, text, children, className }) {
+/** Set `page` when this is the whole page, so the title becomes the page heading. */
+export function EmptyState({ icon: Icon, title, text, children, className, page = false }) {
+  const Heading = page ? 'h1' : 'h2';
   return (
     <div className={cn('flex flex-col items-center px-6 py-16 text-center', className)}>
       {Icon && <span className="mb-4 grid size-14 place-items-center rounded-2xl bg-blue-50 text-royal"><Icon className="size-6" /></span>}
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <Heading className={cn('font-semibold', page ? 'text-2xl' : 'text-lg')}>{title}</Heading>
       {text && <p className="mt-1.5 max-w-md text-sm text-muted">{text}</p>}
       {children && <div className="mt-6 flex flex-wrap justify-center gap-3">{children}</div>}
     </div>
@@ -109,7 +111,7 @@ export function Modal({ open, onClose, title, children, wide, footer }) {
   }, [open]);
   return (
     <dialog ref={ref} onClose={onClose} onCancel={(e) => { if (e.target !== ref.current) return; e.preventDefault(); onClose(); }}
-      className={cn('m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] overflow-hidden rounded-2xl bg-white p-0 text-ink shadow-lift backdrop:bg-navy/60', wide ? 'max-w-3xl' : 'max-w-lg')}>
+      className={cn('m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] overflow-hidden rounded-2xl bg-white p-0 text-ink shadow-lift backdrop:bg-navy/60 open:animate-drop open:backdrop:animate-fade', wide ? 'max-w-3xl' : 'max-w-lg')}>
       {open && (
         <div className="flex max-h-[92dvh] flex-col">
           <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-4">

@@ -7,5 +7,5 @@ import { cn } from '../utils/format';
 /** The store logo. A logo uploaded in the admin settings replaces the built-in one. */
 export default function Brandmark({ light, className }) {
   const { logo, storeName } = useSettings();
-  return <img src={logo ? assetUrl(logo) : light ? logoOnDark : logoOnLight} alt={storeName} className={cn('h-10 w-auto max-w-56 object-contain object-left', className)} />;
+  return <img src={logo ? assetUrl(logo) : light ? logoOnDark : logoOnLight} alt={storeName} className={cn('h-12 w-auto max-w-60 object-contain object-left', className)} />;
 }
