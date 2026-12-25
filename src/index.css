@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --color-navy: #101c2c;
+  --color-navy-soft: #172b45;
+  --color-royal: #1d4ed8;
+  --color-royal-dark: #1e40af;
+  --color-gold: #f59e0b;
+  --color-canvas: #f4f6fa;
+  --color-ink: #172033;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --shadow-card: 0 1px 2px rgb(16 28 44 / 0.05), 0 4px 14px rgb(16 28 44 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(16 28 44 / 0.06), 0 14px 32px rgb(16 28 44 / 0.12);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-canvas text-ink antialiased; }
+  h1, h2, h3 { @apply tracking-tight; text-wrap: balance; }
+  button:not(:disabled), [role='button'] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-royal); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: var(--color-gold); }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@utility container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility card { @apply rounded-xl border border-line bg-white shadow-card; }
+/* Dark frosted glass, used by the sign-in screens. Navy keeps white text readable over any picture. */
+@utility glass { @apply border border-white/20 bg-navy/65 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_24px_64px_rgb(4_10_20/0.55)] backdrop-blur-2xl backdrop-saturate-150; }
+@utility glass-field {
+  @apply h-12 w-full rounded-xl border border-white/25 bg-white/10 text-[15px] text-white transition-colors placeholder:text-slate-300/70 hover:border-white/40 focus:border-white/70 focus:bg-white/15 focus:outline-2 focus:outline-offset-0 focus:outline-blue-400/50 aria-invalid:border-red-300;
+  &:autofill { -webkit-text-fill-color: #fff; caret-color: #fff; transition: background-color 9999s; }
+}
+/* Movement only: fading the parent would switch the glass blur off until the animation ends. */
+@keyframes rise { from { transform: translateY(16px); } }
+@utility animate-rise { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@utility field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink transition-colors placeholder:text-slate-400 focus:border-royal focus:outline-2 focus:outline-offset-0 focus:outline-royal/25 disabled:bg-slate-100 disabled:text-muted; }
