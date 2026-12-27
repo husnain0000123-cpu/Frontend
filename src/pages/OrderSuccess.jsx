@@ -1,5 +1,6 @@
 import { CircleCheck } from 'lucide-react';
 import { useParams } from 'react-router-dom';
+import OrderAlerts from '../components/OrderAlerts';
 import OrderSummary from '../components/OrderSummary';
 import { Button, ErrorState, Loading } from '../components/ui';
 import useFetch from '../hooks/useFetch';
@@ -23,6 +24,7 @@ export default function OrderSuccess() {
       <div className="card space-y-7 p-6 text-center sm:p-10">
         <div><CircleCheck className="mx-auto size-14 animate-pop text-success" /><h1 className="mt-4 text-2xl font-bold sm:text-3xl">Thank you, your order is placed</h1><p className="mt-2 text-muted">We will contact you on {order.shippingAddress.phone} to confirm delivery.</p></div>
         <div className="rounded-xl bg-canvas p-5"><p className="text-sm text-muted">Order number</p><p className="mt-1 text-xl font-bold tracking-wide">{order.orderNumber}</p><p className="mt-1 text-sm text-muted">{METHOD_LABELS[order.paymentMethod]}</p></div>
+        <OrderAlerts offerOnly />
         <BankDetails text={bankDetails} orderNumber={order.orderNumber} />
         <div className="text-left"><OrderSummary totals={order} code={order.currency} /></div>
         <div className="flex flex-wrap justify-center gap-3"><Button to={`/account/orders/${order._id}`}>Track order</Button><Button to="/shop" variant="secondary">Continue shopping</Button></div>

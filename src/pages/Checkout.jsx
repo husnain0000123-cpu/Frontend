@@ -2,6 +2,7 @@ import { Banknote, Landmark, ShoppingCart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
+import OrderAlerts from '../components/OrderAlerts';
 import OrderSummary from '../components/OrderSummary';
 import { Button, EmptyState, ErrorState, Field, FormError, Loading, Picture } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
@@ -76,6 +77,7 @@ export default function Checkout() {
               ))}
             </div>
           </fieldset>
+          <OrderAlerts offerOnly />
         </div>
         <aside className="card p-6 lg:sticky lg:top-36">
           <div className="flex items-center justify-between"><h2 className="text-lg font-semibold">Your order</h2><Link to="/cart" className="text-sm font-semibold text-royal hover:underline">Edit cart</Link></div>

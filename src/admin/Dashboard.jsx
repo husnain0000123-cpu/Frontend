@@ -2,8 +2,10 @@ import { Banknote, CircleAlert, Clock, Package, ShoppingBag, Users } from 'lucid
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import OrderAlerts from '../components/OrderAlerts';
 import { ErrorState, Loading, StatusBadge } from '../components/ui';
 import useFetch from '../hooks/useFetch';
+import useOrderAlertRefresh from '../hooks/useOrderAlertRefresh';
 import { cn, compactMoney, date, money, number, ORDER_LABELS, plural } from '../utils/format';
 import { PageHeader, Panel, Table, Thumb } from './components/shared';
 
@@ -64,6 +66,7 @@ function SalesCharts() {
 
 export default function Dashboard() {
   const { data: o, error, reload } = useFetch('/admin/analytics/overview');
+  useOrderAlertRefresh(reload);
   const products = useFetch('/admin/analytics/products').data;
   if (error) return <ErrorState error={error} onRetry={reload} className="card" />;
   if (!o) return <Loading className="py-40" />;
@@ -72,6 +75,7 @@ export default function Dashboard() {
     <>
       <PageHeader title="Dashboard" text={[o.pendingReviews && `${plural(o.pendingReviews, 'review')} to check`, o.newInquiries && `${plural(o.newInquiries, 'new message')}`].filter(Boolean).join(', ') || 'Store overview'} />
       <div className="space-y-6">
+        <OrderAlerts offerOnly />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Stat icon={Banknote} label="Total Revenue" value={money(o.totalRevenue)} note={`From ${plural(o.paidOrders, 'paid order')}`} to="/admin/orders?paymentStatus=paid" />
           <Stat icon={ShoppingBag} label="Total Orders" value={number(o.totalOrders)} note="All statuses" to="/admin/orders" />

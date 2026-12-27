@@ -3,10 +3,12 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import machines from '../../assets/about-machines.webp';
 import { AccountHeading, EmptyPanel } from '../../components/account';
+import OrderAlerts from '../../components/OrderAlerts';
 import OrderSummary from '../../components/OrderSummary';
 import { Button, ConfirmDialog, ErrorState, Pagination, Picture, Skeleton, StatusBadge } from '../../components/ui';
 import { useToast } from '../../context/ToastContext';
 import useFetch from '../../hooks/useFetch';
+import useOrderAlertRefresh from '../../hooks/useOrderAlertRefresh';
 import usePageTitle from '../../hooks/usePageTitle';
 import api from '../../services/api';
 import { cn, date, dateTime, METHOD_LABELS, money, ORDER_LABELS, PAYMENT_LABELS, plural } from '../../utils/format';
@@ -53,9 +55,11 @@ export function Orders() {
   usePageTitle('My orders');
   const [page, setPage] = useState(1);
   const { data, error, reload } = useFetch('/orders/my-orders', { page });
+  useOrderAlertRefresh(reload);
   return (
     <>
       <AccountHeading title="Orders" text={data?.total ? `${plural(data.total, 'order')} so far. Open one to track it.` : 'Everything you buy is listed here.'} />
+      <OrderAlerts className="mb-6" />
       {error ? <ErrorState error={error} onRetry={reload} className={PANEL} />
         : !data ? <div role="status" aria-label="Loading orders" className="space-y-4">{[1, 2, 3].map((n) => <Skeleton key={n} className="h-44 rounded-2xl" />)}</div>
           : !data.items.length ? <EmptyPanel image={machines} imageClass="object-[50%_85%]" title="No orders yet" text="When you place an order, you can follow it here from confirmation to delivery."><Button to="/shop">Start shopping</Button><Button to="/contact?type=quote" variant="secondary">Request a Quote</Button></EmptyPanel>
@@ -90,6 +94,7 @@ export function OrderDetail() {
   const { id } = useParams();
   const toast = useToast();
   const { data, error, reload } = useFetch(`/orders/${id}`);
+  useOrderAlertRefresh(reload);
   const [confirming, setConfirming] = useState(false);
   usePageTitle(data?.order.orderNumber ?? 'Order');
   if (error) return <ErrorState error={error} onRetry={reload} className={PANEL} />;
